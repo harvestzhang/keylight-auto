@@ -9,7 +9,7 @@
 //
 // Settings come from environment variables, set in
 // ~/Library/LaunchAgents/local.keylight-auto.plist:
-//   KEYLIGHT_HOST       light's Bonjour hostname
+//   KEYLIGHT_HOST       light's IP address (best: a fixed DHCP reservation) or .local hostname
 //   KEYLIGHT_PORT       light's API port (9123)
 //   KEYLIGHT_CAMERAS    comma-separated camera name fragments that trigger the light (C920)
 //   KEYLIGHT_POLL       seconds between camera checks (2)
@@ -20,7 +20,7 @@ import CoreMediaIO
 import Foundation
 
 let env = ProcessInfo.processInfo.environment
-let lightHost = env["KEYLIGHT_HOST"] ?? "harvest---s-key-light-air.local"
+let lightHost = env["KEYLIGHT_HOST"] ?? "10.7.7.33"
 let lightPort = env["KEYLIGHT_PORT"] ?? "9123"
 let triggerCameras = (env["KEYLIGHT_CAMERAS"] ?? "C920")
     .split(separator: ",")

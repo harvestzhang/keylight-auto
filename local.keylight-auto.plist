@@ -11,7 +11,7 @@
     <key>EnvironmentVariables</key>
     <dict>
         <key>KEYLIGHT_HOST</key>
-        <string>harvest---s-key-light-air.local</string>
+        <string>10.7.7.33</string>
         <key>KEYLIGHT_CAMERAS</key>
         <string>C920</string>
     </dict>

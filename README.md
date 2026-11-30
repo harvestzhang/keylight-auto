@@ -14,7 +14,7 @@ cp keylight-auto.swift ~/Library/Application\ Support/KeylightAuto/
 cd ~/Library/Application\ Support/KeylightAuto && swiftc -O keylight-auto.swift -o keylight-auto
 ```
 
-Edit `local.keylight-auto.plist` first if your username, light hostname or camera differ (find the light's hostname with `dns-sd -B _elg._tcp`, then `dns-sd -L "<name>" _elg._tcp`).
+Edit `local.keylight-auto.plist` first if your username, light address or camera differ. Give the light a fixed IP (a DHCP reservation in your router) and use that: its `.local` hostname is unreliable. To find the light, run `dns-sd -B _elg._tcp`, then `dns-sd -L "<name>" _elg._tcp`.
 
 ```bash
 cp local.keylight-auto.plist ~/Library/LaunchAgents/
