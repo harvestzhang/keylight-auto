@@ -6,14 +6,14 @@
     <string>local.keylight-auto</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/harvest.zhang/Library/Application Support/KeylightAuto/keylight-auto</string>
+        <string>__HOME__/Library/Application Support/KeylightAuto/keylight-auto</string>
     </array>
     <key>EnvironmentVariables</key>
     <dict>
         <key>KEYLIGHT_HOST</key>
-        <string>10.7.7.33</string>
+        <string>__KEYLIGHT_HOST__</string>
         <key>KEYLIGHT_CAMERAS</key>
-        <string>C920</string>
+        <string>__KEYLIGHT_CAMERAS__</string>
     </dict>
     <key>RunAtLoad</key>
     <true/>
@@ -22,8 +22,8 @@
     <key>ProcessType</key>
     <string>Background</string>
     <key>StandardOutPath</key>
-    <string>/Users/harvest.zhang/Library/Logs/keylight-auto.log</string>
+    <string>__HOME__/Library/Logs/keylight-auto.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/harvest.zhang/Library/Logs/keylight-auto.log</string>
+    <string>__HOME__/Library/Logs/keylight-auto.log</string>
 </dict>
 </plist>

@@ -9,17 +9,18 @@ Turns an Elgato Key Light Air on when the desk webcam (Logitech C920) starts bei
 ## Install
 
 ```bash
-mkdir -p ~/Library/Application\ Support/KeylightAuto
-cp keylight-auto.swift ~/Library/Application\ Support/KeylightAuto/
-cd ~/Library/Application\ Support/KeylightAuto && swiftc -O keylight-auto.swift -o keylight-auto
+./install.sh
 ```
 
-Edit `local.keylight-auto.plist` first if your username, light address or camera differ. Give the light a fixed IP (a DHCP reservation in your router) and use that: its `.local` hostname is unreliable. To find the light, run `dns-sd -B _elg._tcp`, then `dns-sd -L "<name>" _elg._tcp`.
+It builds the binary into `~/Library/Application Support/KeylightAuto/`, fills in `local.keylight-auto.plist` (a template) for the current user, and loads it as a LaunchAgent. The light address and cameras default to `10.7.7.33` and `C920`; override them at install time:
 
 ```bash
-cp local.keylight-auto.plist ~/Library/LaunchAgents/
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.keylight-auto.plist
+KEYLIGHT_HOST=10.0.0.50 KEYLIGHT_CAMERAS="C920,Brio" ./install.sh
 ```
+
+Give the light a fixed IP (a DHCP reservation in your router) and use that: its `.local` hostname is unreliable. To find the light, run `dns-sd -B _elg._tcp`, then `dns-sd -L "<name>" _elg._tcp`.
+
+Re-run `./install.sh` after editing the source or the plist template; it rebuilds and reloads.
 
 ## Use
 
@@ -28,18 +29,6 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.keylight-auto.plis
 ```
 
 Log: `~/Library/Logs/keylight-auto.log`
-
-After editing the source, rebuild and restart:
-
-```bash
-cd ~/Library/Application\ Support/KeylightAuto && swiftc -O keylight-auto.swift -o keylight-auto && launchctl kickstart -k gui/$(id -u)/local.keylight-auto
-```
-
-After editing the plist, reload it:
-
-```bash
-launchctl bootout gui/$(id -u)/local.keylight-auto; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.keylight-auto.plist
-```
 
 ## Uninstall
 
