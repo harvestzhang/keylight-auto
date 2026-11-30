@@ -153,14 +153,32 @@ if CommandLine.arguments.contains("--status") {
     exit(0)
 }
 
+// CoreMediaIO only updates its camera list (docking, unplugging, USB
+// re-enumeration) when it can deliver change notifications. Subscribe to them
+// and poll from the main run loop instead of sleeping, or a long-running
+// process keeps checking a camera that no longer exists.
+do {
+    var addr = propertyAddress(kCMIOHardwarePropertyDevices)
+    CMIOObjectAddPropertyListenerBlock(CMIOObjectID(kCMIOObjectSystemObject), &addr, DispatchQueue.main) { _, _ in
+        tick()
+    }
+}
+
 log("started; light=\(lightHost):\(lightPort) cameras=\(triggerCameras) poll=\(pollSeconds)s")
 
+var knownCameras: [String] = []
 var cameraOnSince: Date?   // set while a trigger camera is in use
 var cameraOffSince: Date?  // set while waiting out the off delay
 var decided = false        // already handled the light for this camera session
 var weTurnedItOn = false
 
-while true {
+func tick() {
+    let cameras = allCameras().map(cameraName).sorted()
+    if cameras != knownCameras {
+        log("cameras: \(cameras.joined(separator: ", "))")
+        knownCameras = cameras
+    }
+
     let inUse = triggerCamerasInUse()
     let now = Date()
 
@@ -200,6 +218,8 @@ while true {
             weTurnedItOn = false
         }
     }
-
-    Thread.sleep(forTimeInterval: pollSeconds)
 }
+
+tick()
+Timer.scheduledTimer(withTimeInterval: pollSeconds, repeats: true) { _ in tick() }
+RunLoop.main.run()

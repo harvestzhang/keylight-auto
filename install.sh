@@ -12,7 +12,7 @@ plist="$HOME/Library/LaunchAgents/local.keylight-auto.plist"
 label="gui/$(id -u)/local.keylight-auto"
 
 mkdir -p "$app" "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
-cp keylight-auto.swift "$app/"
+[ "$PWD" -ef "$app" ] || cp keylight-auto.swift "$app/"  # skip when run from the install dir itself
 swiftc -O "$app/keylight-auto.swift" -o "$app/keylight-auto"
 
 sed -e "s#__HOME__#$HOME#g" \
