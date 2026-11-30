@@ -4,7 +4,7 @@ Turns an Elgato Key Light Air on when the desk webcam (Logitech C920) starts bei
 
 - Only the cameras named in `KEYLIGHT_CAMERAS` count, so a call on the MacBook's built-in camera elsewhere in the house leaves the light alone.
 - If the light isn't reachable (not on the home network), it does nothing.
-- It only turns the light off if it was the one that turned it on, so manual control keeps working.
+- When the camera stops, the light goes off, even if you turned it on by hand. Outside calls, manual control works as usual.
 
 ## Install
 

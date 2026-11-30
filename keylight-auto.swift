@@ -1,7 +1,7 @@
 // keylight-auto: turns an Elgato Key Light on while the desk webcam is in use
 // and off again when it stops. Only the cameras named in KEYLIGHT_CAMERAS count,
 // and if the light isn't reachable (not on the home network) it does nothing.
-// It only switches the light off if it was the one that switched it on.
+// When the camera stops, the light goes off, even if you'd turned it on by hand.
 //
 // Build:  swiftc -O keylight-auto.swift -o keylight-auto
 // Run:    keylight-auto           runs forever (started by the LaunchAgent)
@@ -170,7 +170,7 @@ var knownCameras: [String] = []
 var cameraOnSince: Date?   // set while a trigger camera is in use
 var cameraOffSince: Date?  // set while waiting out the off delay
 var decided = false        // already handled the light for this camera session
-var weTurnedItOn = false
+var atHome = false         // the light answered during this camera session
 
 func tick() {
     let cameras = allCameras().map(cameraName).sorted()
@@ -192,12 +192,13 @@ func tick() {
         if !decided {
             switch lightIsOn() {
             case true?:
-                log("light already on; leaving it alone")
+                log("light already on")
+                atHome = true
                 decided = true
             case false?:
-                weTurnedItOn = setLight(on: true)
-                log(weTurnedItOn ? "light -> ON" : "failed to turn light on")
-                decided = weTurnedItOn
+                atHome = true
+                decided = setLight(on: true)
+                log(decided ? "light -> ON" : "failed to turn light on")
             case nil:
                 if now.timeIntervalSince(cameraOnSince!) > onRetrySeconds {
                     log("light unreachable (not home?); skipping this session")
@@ -210,12 +211,12 @@ func tick() {
         cameraOffSince = offSince
         if now.timeIntervalSince(offSince) >= offDelaySeconds {
             log("camera off")
-            if weTurnedItOn {
+            if atHome {
                 log(setLight(on: false) ? "light -> OFF" : "light unreachable; couldn't turn it off")
             }
             cameraOnSince = nil
             cameraOffSince = nil
-            weTurnedItOn = false
+            atHome = false
         }
     }
 }
